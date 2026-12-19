@@ -6,7 +6,7 @@ what to do, and acts only after it has checked, on its own 1 GB ARM board, a
 [FlashProve 2](https://github.com/anthropics/FlashProve) proof that the answer is the model's exact
 output.
 
-> Status: **spec stage.** No code yet. The documents below set out what we will build and why.
+> Status: **Phase 0.** The verifier runs on arm64 Debian 13; the run on the duck is next ([S1](docs/spikes/S1.md)).
 
 ## How it works
 
