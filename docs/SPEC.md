@@ -152,7 +152,7 @@ demo mode.
 | Mode | Oracle | What the proof means | Use |
 |---|---|---|---|
 | `maverick` | route 5 service, Llama 4 Maverick, `--exact` | real: the reply is the exact output of the committed (rounded) model | hero demo, video |
-| `toy` | route "all toy" on an x86-64 box | nothing about any real model ("toys allowed") | development, rehearsal |
+| `toy` | FlashProve's toy, on one H100 (route 4) or an x86-64 box (route 3) | nothing about any real model ("toys allowed") | development, rehearsal |
 | `replay` | none: recorded answers from `fixtures/` | the same proof check, run live on the duck, of an answer recorded earlier | offline demos, tests, stages without GPUs |
 
 In replay mode the **verification is live**. Only the oracle call is replaced. The stage says
@@ -183,7 +183,7 @@ change the design.
 | Spike | Question | Done when |
 |---|---|---|
 | S0 | What is on the duck: `uname -m`, `free -m`, `aes` in cpuinfo, Python, `df /var/lib/robot`, image type | a filled table in `docs/duck-inventory.md` |
-| **S1** | Does FlashProve's verifier run on the duck, and at what cost? | `python3 start.py example` ends `AS EXPECTED` on the duck. Time and peak RSS recorded. **This is the first proof checked on a Microduck.** |
+| **S1** | Does FlashProve's verifier run on the duck, and at what cost? ([results](spikes/S1.md)) | `python3 start.py example` ends `AS EXPECTED` on the duck. Time and peak RSS recorded. **This is the first proof checked on a Microduck.** |
 | S2 | Can `zkduck` drive the robot? | flashlight green/red, one emotion, one `robot.move`, from Python over `/run/robotd.sock` |
 | S3 | Toy end to end | a toy service on an x86 box, the duck as client: ask, fetch, check, `PASSED` with "toys allowed" |
 | S4 | Maverick end to end | one exact request at full size, the time from ask to proof recorded |

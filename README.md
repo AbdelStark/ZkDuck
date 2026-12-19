@@ -1,6 +1,7 @@
 # ZK-Duck
 
-**No proof, no quack.** A [Microduck](https://pollen-robotics.com/microduck) asks Llama 4 Maverick
+**No proof, no quack.** To our knowledge, the first zero-knowledge proof of an LLM inference
+verified on a robot. A [Microduck](https://pollen-robotics.com/microduck) asks Llama 4 Maverick
 what to do, and acts only after it has checked, on its own 1 GB ARM board, a
 [FlashProve 2](https://github.com/anthropics/FlashProve) proof that the answer is the model's exact
 output.
@@ -31,10 +32,13 @@ output.
 | [docs/RESEARCH.md](docs/RESEARCH.md) | Duck hardware and software, FlashProve 2 facts, verifier options, unknowns, all cited |
 | [docs/adr/0001](docs/adr/0001-verify-natively-on-the-duck.md) | Why we verify natively with FlashProve's own verifier |
 
-## Get the sources
+## Get the sources, and check a proof on the duck
 
 ```sh
-make fetch     # FlashProve 2 and microduck at the commits in upstream.lock, into third_party/
+make fetch       # FlashProve 2 and microduck at the commits in upstream.lock, into third_party/
+make vm          # Debian 13 arm64 VM (Lima) to build the duck's verifier
+make s1-bundle   # build FlashProve's verifier for aarch64 and pack it with the stored example
+make s1-duck     # run it on the duck (USB-C link by default); see docs/spikes/S1.md
 ```
 
 ## License

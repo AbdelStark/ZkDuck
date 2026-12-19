@@ -81,7 +81,8 @@ Priority: P0 is needed for the first public demo, P1 makes it great, P2 comes la
 
 - **R10 (P0)** Toy oracle on one x86-64 machine (route "all toy"), for development and rehearsal.
 - **R11 (P0)** Replay mode: recorded oracle answers, checked live on the duck.
-- **R12 (P1)** Maverick oracle: Llama 4 Maverick, exact mode, on 8 × H100 (route 5).
+- **R12 (P1)** Maverick oracle: Llama 4 Maverick, exact mode. FlashProve needs 8 × H100 and
+  2 TB RAM for it (route 5), so it waits for a one-off rental. Until then, toy proofs from one H100.
 - **R13 (P0)** The fox: a proxy that can (a) change the reply text, (b) flip one byte of the proof,
   (c) answer with a reply from another model, each with one key press.
 
@@ -137,7 +138,7 @@ What we don't say:
 | M0 | **Can it check?** | S0, S1, S2, S5 | `AS EXPECTED` on the duck, numbers recorded, duck reacts from Python |
 | M1 | **Replay duck** | `zkduck` loop, trust anchors, journal, replay fixtures, robot contract tests, `make deploy` | Y button → live check of a replayed answer → action or refusal |
 | M2 | **Toy oracle and the fox** | S3, toy service, fox modes, stage view | the three acts of STORY.md in toy mode, live over Wi-Fi |
-| M3 | **The real thing** | S4, Maverick service, timings | one live Maverick decision verified on the duck, on video |
+| M3 | **Proofs from our own GPU** | toy on one H100 (route 4), recorded and replayed; later, one rented 8 × H100 run for a real Maverick proof | the duck checks proofs we made; Maverick when the 8-GPU run happens |
 | M4 | **Show** | video, post, README polish, phone verification (P2) | public release |
 
 ## 10. Risks

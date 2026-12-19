@@ -243,7 +243,7 @@ Each unknown becomes a Phase 0 spike in [SPEC.md](SPEC.md#9-phase-0-spikes).
 |---|---|---|---|
 | U1 | Peak RSS and time of `check.py`/`fv` on the RK3566 | 1 GB shared RAM | Run route 1 on the duck under `/usr/bin/time -v` |
 | U2 | Whether the A55 reports `aes` in `/proc/cpuinfo` | picks the arm64 fast build or `plain` | `grep -o aes /proc/cpuinfo` |
-| U3 | Python version and whether pip wheels (numpy, tokenizers) install on the duck's image | `check.py` and `run/call.py` are Python | `python3 --version` on dev and shipping images |
+| U3 | Python version on the shipping image. **check.py needs no numpy** ([S1](spikes/S1.md)); `run/call.py` still needs numpy and tokenizers | `check.py` and `run/call.py` are Python | `python3 --version` on the shipping image |
 | U4 | Free space and write rules under `/var/lib/robot` on the shipping image | where ZK-Duck lives | `df -h /var/lib/robot` |
 | U5 | Exact params of `robot.do`, `robot.flashlight`, `robot.sound`, and the emotion names | the duck's reactions | read `duck-ipc-proto` and `robotd/src` |
 | U6 | Whether a third-party process may connect to `/run/robotd.sock` and `/run/padd/pad.sock` (permissions, group) | the app's only way to act | `ls -l /run/robotd.sock`, try as `microduck` |
