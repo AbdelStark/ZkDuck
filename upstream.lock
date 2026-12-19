@@ -1,0 +1,6 @@
+# Pinned upstream sources. Read by scripts/fetch-upstream.sh. Change only with a new ADR in docs/adr/.
+FLASHPROVE_REPO=https://github.com/anthropics/FlashProve.git
+FLASHPROVE_COMMIT=c0b901329435f3060a9b98720529ef1d5575ae69
+FLASHPROVE_VERSION=0.20.0
+MICRODUCK_REPO=https://github.com/pollen-robotics/microduck.git
+MICRODUCK_COMMIT=73e7e31dc125d616ba00f10799683a1272535f7b
