@@ -32,6 +32,7 @@ their sources. Where they differ, the newest ADR in `docs/adr/` counts, then SPE
 ```sh
 make check                          # everything CI runs, on any machine; needs uv and rustup
 uv run python tests/test_cards.py   # the tests alone; they need qrscan's debug build, which make check makes
+make site-serve                     # the docs site, live at http://127.0.0.1:8000/ZkDuck/
 make fetch vm                       # the pinned sources, and an arm64 VM (Lima, on an Apple silicon Mac)
 make cards bundle test              # the duck's bundle and its 14 tests with the real proof; needs the proof in fixtures/
 make deploy DUCK=microduck@<ip>     # installs on a duck and checks both cards there; moves nothing
@@ -52,7 +53,8 @@ make deploy DUCK=microduck@<ip>     # installs on a duck and checks both cards t
 | `scripts/` | Pinned sources, and spike S1 |
 | `fixtures/` | The dev proof's checksum; the proof itself isn't in git |
 | `evidence/` | Records of real runs |
-| `docs/` | Requirements, spec, sourced facts, decisions |
+| `docs/` | The website's pages: guides, requirements, spec, sourced facts, decisions. A new page goes in `mkdocs.yml` too |
+| `site/` | The website's theme (HTML, CSS, one script, the drawn duck) and its hooks. The hero replays `evidence/`'s log word for word, and a test checks that |
 
 ## Style
 

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block body_class %}docs{% endblock %}
+{% block menu_button %}<button class="btn small menu-open" type="button" aria-expanded="false" aria-controls="side">Menu</button>{% endblock %}
+{% block main %}
+{%- set ns = namespace(section="") %}
+{%- for item in nav if item.children and item.active %}{% set ns.section = item.title %}{% endfor %}
+<div class="layout">
+  <nav class="side" id="side" aria-label="Docs">
+    {% for item in nav if item.children %}
+    <section class="tone-{{ loop.index }}">
+      <h2>{{ item.title }}</h2>
+      <ul>{% for p in item.children %}<li><a href="{{ p.url|url }}"{% if p.active %} aria-current="page"{% endif %}>{{ p.title }}</a></li>{% endfor %}</ul>
+    </section>
+    {% endfor %}
+  </nav>
+  <main id="content" class="prose">
+    {{ page.content }}
+    <p class="edit"><a href="{{ config.repo_url }}/edit/main/docs/{{ page.file.src_uri }}">Edit this page on GitHub</a></p>
+    <nav class="pager" aria-label="Previous and next page">
+      {% if page.previous_page and not page.previous_page.is_homepage %}<a class="prev" rel="prev" href="{{ page.previous_page.url|url }}"><small>Before</small>{{ page.previous_page.title }}</a>{% endif %}
+      {% if page.next_page %}<a class="next" rel="next" href="{{ page.next_page.url|url }}"><small>Next</small>{{ page.next_page.title }}</a>{% endif %}
+    </nav>
+  </main>
+  {%- set heads = page.toc.items[0].children if page.toc.items|length == 1 else page.toc.items %}
+  {% if heads|length > 1 %}
+  <nav class="toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul>{% for h in heads %}<li><a href="{{ h.url }}">{{ h.title }}</a></li>{% endfor %}</ul>
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

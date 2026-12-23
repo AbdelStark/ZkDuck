@@ -1,5 +1,7 @@
 # ZK-Duck
 
+[![A cartoon robot duck looks at a card with a QR code. The headline says: No proof, no dance.](docs/assets/social-card.png)](https://abdelstark.github.io/ZkDuck/)
+
 **A robot duck that checks a proof of an AI's answer on its own 1 GB board, and refuses to act without one.**
 To our knowledge, the first zero-knowledge proof of an LLM inference checked on a robot, by the robot ([what we searched](docs/PRIOR_ART.md)).
 
@@ -10,9 +12,7 @@ To our knowledge, the first zero-knowledge proof of an LLM inference checked on 
 [![Rust 1.99.1](https://img.shields.io/badge/rust-1.99.1-000000?style=for-the-badge&logo=rust&logoColor=white)](qrscan/rust-toolchain.toml)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-D22128?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
 
-[**The first run**](evidence/2026-12-23-first-run/README.md) · [**How it works**](#how-it-works) · [**Limits**](#limits) · [**Quickstart**](#quickstart) · [**On a duck**](#on-a-real-duck) · [**Research notes**](docs/RESEARCH.md)
-
-![Six frames of the first run. Card A, then the duck's face light blue while it checks, then green. Card B, on which "great" became "no", then blue again, then red. The sticker on the duck's head is blurred.](docs/assets/first-run.jpg)
+[**Website**](https://abdelstark.github.io/ZkDuck/) · [**Quickstart**](#quickstart) · [**The first run**](docs/first-run.md) · [**How it works**](docs/how-it-works.md) · [**On a real duck**](docs/on-a-duck.md) · [**What a yes means**](docs/what-a-yes-means.md)
 
 Robots are starting to take orders from large models that run on machines they can't see. The provider may run a cheaper model, or someone in between
 may change the answer. [FlashProve 2](https://github.com/anthropics/FlashProve) lets a provider prove that a reply is a committed model's exact
@@ -23,7 +23,9 @@ forged, and a duck that has to tell which is which. It is a research prototype.
 > The proof is a real one of Llama 4 Maverick, but it was made ahead of time, its text is a passage of a novel, and the dance is the duck's own idea.
 > The check uses FlashProve's native verifier, **not the formally verified one**. See [Limits](#limits).
 
-## At a glance
+## It really happened
+
+![Six frames of the first run. Card A, then the duck's face light blue while it checks, then green. Card B, on which "great" became "no", then blue again, then red. The sticker on the duck's head is blurred.](docs/assets/first-run.jpg)
 
 Measured on the duck (Rockchip RK3566, four Cortex-A55 cores, 1 GB of RAM) on 2026-12-23. [Log and self-test](evidence/2026-12-23-first-run/README.md).
 
@@ -42,14 +44,12 @@ Measured on the duck (Rockchip RK3566, four Cortex-A55 cores, 1 GB of RAM) on 20
  card B (forged) ──┘                (stored on the duck)                     └─ anything else ─► red, no, sad, no move
 ```
 
-- **The card names a proof.** A proof is 23 MB, so the QR code holds the start of a hash of the answer and its proof, which were put on the duck
-  beforehand. The hash only finds the files. Whether they are true is for the check to say.
-- **The duck holds the question**, the seed and the trusted digests. A card brings only the reply and the proof.
-- **The check is FlashProve's own client, unchanged.** Its last line goes to the journal and the screen whole.
-- **Every failure is a no.** A crash, a timeout, too little memory or an answer that can't be read each have a test that ends in a refusal.
-- **The robot's own safety layer keeps the last word.** The duck's actions are ordinary requests to its daemon, and Pollen's software isn't modified.
+- **The card names a proof.** A proof is 23 MB, so it's already on the duck, and the QR code says which one to check.
+- **The duck holds the question** and the digests it trusts. A card brings only the reply and the proof.
+- **The check is FlashProve's own client, unchanged**, and its last line is shown whole.
+- **Every failure is a no.** Crash, timeout, too little memory, an answer that can't be read: each has a test that ends in a refusal.
 
-The design is in [docs/SPEC.md](docs/SPEC.md), section 0, and the reasons are in the decision records on
+[Follow a card through the duck](docs/how-it-works.md), or read the [spec](docs/SPEC.md) and the decisions on
 [checking on the duck](docs/adr/0001-verify-natively-on-the-duck.md) and on [the cards and the verifier](docs/adr/0002-qr-cards-and-a-dev-proof.md).
 
 ## Limits
@@ -75,33 +75,25 @@ cd ZkDuck
 make check
 ```
 
-It lints everything, then takes two made-up cards from printing to the duck's yes or no, with a stand-in for FlashProve. It ends with:
-
-```text
-Ran 6 tests in 3.398s
-
-OK
-```
+It lints everything, takes two made-up cards from printing to the duck's yes or no with a stand-in for FlashProve, and builds the website. Look for
+`YES`, `NO` and `OK`.
 
 To see FlashProve's real verifier say yes to its stored example and no to a changed copy, on an Apple silicon Mac with
 [Lima](https://lima-vm.io), run `make fetch vm s1-bundle`. The check ends with `AS EXPECTED`. The model in that example is a toy.
 
 ## On a real duck
 
-You need a Microduck, an Apple silicon Mac with Lima and Chrome, and a proof. **Ours isn't published yet**, so the first line below works only if you have its
-archive in `fixtures/` ([checksum](fixtures/SHA256SUMS)).
+You need a Microduck, an Apple silicon Mac with Lima and Chrome, and a proof. **Ours isn't published yet**, because its archive holds Llama's tokenizer.
+With it in `fixtures/`:
 
 ```sh
-make fixtures/flashprove2-maverick-slot1-req0  # unpack the proof
-make fetch vm cards bundle test                # the cards to print (out/duck/print/cards.pdf), the duck's bundle, and its tests
-make deploy DUCK=microduck@<ip>                # install, and check both cards there; moves nothing
-make run DUCK=microduck@<ip>                   # the demo: the duck moves
+make fixtures/flashprove2-maverick-slot1-req0 fetch vm cards bundle test
+make deploy DUCK=microduck@<ip>   # install, and check both cards there; moves nothing
+make run DUCK=microduck@<ip>      # the demo: the duck moves
 ```
 
-Before `make deploy`, hold the button in the RESET pinhole of the duck's face for 5 s: it opens ssh on Wi-Fi for 30 minutes. Before `make run`, stand the
-duck up with its gamepad, on the floor, with a metre free around it. Holding **−** on the gamepad for 2 s makes it rest.
-
-The sticker on the duck's head is its setup code. Cover it before you film.
+[The full guide](docs/on-a-duck.md) covers opening ssh, standing the duck up, and stopping it. Cover the sticker on its head before you film: it's the
+robot's setup code.
 
 ## Repository layout
 
@@ -112,6 +104,7 @@ The sticker on the duck's head is its setup code. Cover it before you film.
 | [`deploy/`](deploy/deploy.sh), [`tests/`](tests/test_cards.py) | The duck's bundle and its installation, and the tests |
 | [`oracle/`](oracle/prove.sh) | The provider's side: asking a question and proving the answer |
 | [`evidence/`](evidence/2026-12-23-first-run/README.md) | Records of real runs |
+| [`site/`](site/theme/home.html) | The website's theme. Its pages are `docs/` |
 | [`docs/`](docs/) | [Requirements](docs/PRD.md), [spec](docs/SPEC.md), [sourced facts and unknowns](docs/RESEARCH.md), [the story](docs/STORY.md), decisions |
 
 ## Contributing, citing, security

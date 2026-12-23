@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body_class %}lost{% endblock %}
+{% block main %}
+<main id="content" class="lost-page">
+  <div class="lost-duck is-no">{% include "duck.svg" %}</div>
+  <div>
+    <h1 class="shout">This page has <span class="pop">no proof</span></h1>
+    <p class="lead">So the duck won't go there. The link may be old, or mistyped.</p>
+    <p><a class="btn big" href="{{ nav.homepage.url|url }}">Back to the start</a></p>
+  </div>
+</main>
+{% endblock %}
