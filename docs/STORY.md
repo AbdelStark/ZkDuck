@@ -1,5 +1,7 @@
 # The story
 
+> The goal, not today's demo: so far the duck checks proofs made ahead of time, and follows a plan of its own ([limits](../README.md#limits)).
+
 ## The hook
 
 > A duck that weighs 825 grams takes orders from a model that needs eight H100s to run.
@@ -12,7 +14,7 @@ with 1 GB of memory. The model it asks, Llama 4 Maverick, runs on eight data-cen
 can't see that machine. It can't tell whether the answer came from the model it was promised, from a
 cheaper one, or from someone in the middle.
 
-Every robot that calls an AI over the network has this problem. Most ignore it.
+Every robot that calls an AI over the network has this problem.
 
 ## The turn
 
@@ -26,7 +28,22 @@ So we put the checker on the duck.
 
 **The duck acts only on answers it has verified itself.** No proof, no quack.
 
-## The three-minute demo
+## The two-card demo (current)
+
+Props: the duck standing on a table (press Start on the pad first), a strip of tape as the "edge", cards A and B from
+`out/duck/print/cards.pdf`, a laptop showing `make run`. Look at `KEY.txt` to know which is which; the audience can't tell.
+
+1. "Two cards. The same proof, the same model. On one of them, someone changed the answer."
+2. Hold up card A, about 30 cm from the duck's face. Blue light, curious: *checking its proof here, on the duck*.
+3. The screen shows FlashProve's line, `PASSED …`. Green light, a yes, a happy dance, then the plan.
+4. Take A away, hold up card B. Blue again, then `NO: …`. Red light, a no, a sad duck. **It doesn't move.**
+5. "Nobody told it which card was forged. It did the maths."
+
+With the dev proof, say what it is: the text is from a novel ("Take great care of her" against "Take no care of her"), and the
+plan is the duck's own. With a proof of our prompt (`oracle/prompt.txt`), the card *is* the order: the genuine one says something
+like `BACK_UP, DANCE, SIT`, and the forged one `WALK_FORWARD, WALK_FORWARD, WALK_FORWARD`, off the table.
+
+## The three-minute demo (later: live oracle and fox)
 
 Props: the duck on a table, a box as an obstacle, a gamepad, a screen with the stage view, and a
 second laptop running the fox.
@@ -71,8 +88,8 @@ Then the counter on screen: *orders checked: 4 · refused: 3 · acted on without
 - Say "verified on the duck", not "trusted". Trust is what the duck *doesn't* do.
 - Say "the exact output of the committed model", not "the model is honest".
 - In toy and replay modes, say so on screen. A demo that hides its mode loses the whole point.
-- If the "first ever" line goes in, it reads "to our knowledge, the first", with a link to what we
-  searched (PRD §8).
+- If the "first ever" line goes in, it reads "to our knowledge, the first", with a link to
+  [what we searched](PRIOR_ART.md) (PRD §8).
 
 ## Taglines to pick from
 
@@ -82,9 +99,9 @@ Then the counter on screen: *orders checked: 4 · refused: 3 · acted on without
 
 ## The video (90 s)
 
-1. 0–10 s: the duck, close up, small. Cut to a rack of GPUs. "One of these is giving orders to the
+1. 0 to 10 s: the duck, close up, small. Cut to a rack of GPUs. "One of these is giving orders to the
    other."
-2. 10–25 s: the rule, on screen: *no proof, no action.*
-3. 25–60 s: Acts 1 and 2, sped up, with the verdict lines and the timings readable.
-4. 60–80 s: Act 3.
-5. 80–90 s: the numbers (verify time, memory, chip), the repo link.
+2. 10 to 25 s: the rule, on screen: *no proof, no action.*
+3. 25 to 60 s: Acts 1 and 2, sped up, with the verdict lines and the timings readable.
+4. 60 to 80 s: Act 3.
+5. 80 to 90 s: the numbers (verify time, memory, chip), the repo link.

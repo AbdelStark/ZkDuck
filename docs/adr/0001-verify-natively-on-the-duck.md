@@ -1,6 +1,6 @@
 # ADR 0001: Verify natively on the duck with FlashProve 2's own verifier
 
-Status: proposed, pending spike S1 · Date: 2026-12-19
+Status: accepted; [S1](../spikes/S1.md) ran on the duck on 2026-12-23. Its fallback B is what runs, with FlashProve's unproved verifier ([ADR 0002](0002-qr-cards-and-a-dev-proof.md)) · Date: 2026-12-19
 
 ## Context
 
@@ -40,6 +40,6 @@ targets FlashProve 0.16.0, whose proofs FlashProve 2 doesn't accept.
 - The client keeps FlashProve's guarantees and their stated limits. We inherit, and must repeat,
   its trusted base: the listed programs (`programs.sums`), the build, `road`, and the voucher's
   digests.
-- Python 3.12–3.14 with numpy and `tokenizers` must run on the duck (Unknown U3). If the image
+- Python 3.12 to 3.14 with numpy and `tokenizers` must run on the duck (Unknown U3). If the image
   lacks them, we ship a standalone aarch64 Python under `/var/lib/robot/zkduck/`.
 - `fv.wasm` stays useful off the robot: the audience can check the same proof on their phones.

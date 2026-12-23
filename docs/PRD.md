@@ -5,7 +5,13 @@ Status: draft v0.1 · Date: 2026-12-19 · Owner: AbdelStark
 Read with: [STORY.md](STORY.md) (the narrative and demo script), [SPEC.md](SPEC.md) (how it works),
 [RESEARCH.md](RESEARCH.md) (sources and unknowns).
 
+> **Changed on 2026-12-22 ([ADR 0002](adr/0002-qr-cards-and-a-dev-proof.md)).** The demo is two printed QR cards, one genuine
+> and one forged, scanned by the duck's camera. That replaces the Y button (R6), the live oracle call and the fox (R13), and the
+> stage view (R14) for the first demo. Where this page and the ADR differ, the ADR counts.
+
 ## 1. One line
+
+The goal. Today the duck checks proofs made ahead of time, and no order comes from the model yet (ADR 0002).
 
 A 825 g robot duck asks a large language model what to do, and **refuses to obey until it has
 checked, on its own 1 GB board, a zero-knowledge proof that the answer really came from that
@@ -18,8 +24,8 @@ can't see. Today the robot trusts whatever comes back on the wire: the provider 
 model, a proxy may change the answer, a bug may swap a token. The robot has no way to tell.
 
 FlashProve 2 lets a provider prove that a reply is the exact output of a committed model, and lets
-a client check that proof on a CPU, with no GPU and no weights. Nobody has shown that check running
-on the device that acts on the answer. ZK-Duck does that on a robot people can hold.
+a client check that proof on a CPU, with no GPU and no weights. To our knowledge, nobody had shown that
+check running on the device that acts on the answer ([what we searched](PRIOR_ART.md)). ZK-Duck does that on a robot people can hold.
 
 ## 3. Goals
 
@@ -120,7 +126,13 @@ What we say, word for word if possible:
 - "Toy mode uses made-up weights. It shows the machinery, not a model." (toy mode)
 - "Replay mode checks, live on the duck, an answer recorded earlier." (replay mode)
 
+- "The duck checked a full-size Llama 4 Maverick proof with FlashProve's own client. This proof's key isn't on FlashProve's list, so
+  the check used its unproved tool and says 'not shown sound'." (every proof under `--unkept`, ADR 0002)
+
 What we don't say:
+
+- With the dev proof: that the duck follows the model's order. That proof's text is a continuation of a novel. The duck's plan is its
+  own, and the journal says so. Only a proof of our own prompt gives the full story.
 
 - That the proof names the model. A voucher ties the commitment to Llama 4 Maverick's public
   weights (FlashProve `README.md`: "No proof names the model").
@@ -136,7 +148,8 @@ What we don't say:
 | M | Name | Contents | Exit |
 |---|---|---|---|
 | M0 | **Can it check?** | S0, S1, S2, S5 | `AS EXPECTED` on the duck, numbers recorded, duck reacts from Python |
-| M1 | **Replay duck** | `zkduck` loop, trust anchors, journal, replay fixtures, robot contract tests, `make deploy` | Y button → live check of a replayed answer → action or refusal |
+| M1 | **Two cards** ([done on a duck, 2026-12-23](../evidence/2026-12-23-first-run/README.md)) | QR scan, live check of the installed proof, yes or no, journal, tests, `make deploy` | card A: yes and a plan; card B: no and no move |
+| M1b | Replay duck, by button | `zkduck` loop, trust anchors, journal, replay fixtures, robot contract tests, `make deploy` | Y button → live check of a replayed answer → action or refusal |
 | M2 | **Toy oracle and the fox** | S3, toy service, fox modes, stage view | the three acts of STORY.md in toy mode, live over Wi-Fi |
 | M3 | **Proofs from our own GPU** | toy on one H100 (route 4), recorded and replayed; later, one rented 8 × H100 run for a real Maverick proof | the duck checks proofs we made; Maverick when the 8-GPU run happens |
 | M4 | **Show** | video, post, README polish, phone verification (P2) | public release |
@@ -147,7 +160,7 @@ What we don't say:
 |---|---|---|---|
 | The check needs more memory than the duck can spare (U1) | medium | fatal for the claim | S1 first; fallback B; pause `mediad`; zram; stop if none fits (ADR 0001) |
 | Python, numpy or tokenizers missing on the shipping image (U3) | medium | medium | standalone aarch64 Python in the bundle |
-| No 8 × H100 + 2 TB node for route 5 (U8) | medium | M3 slips | toy and replay modes carry M1–M2; record Maverick once and replay it |
+| No 8 × H100 + 2 TB node for route 5 (U8) | medium | M3 slips | toy and replay modes carry M1 to M2; record Maverick once and replay it |
 | Exact mode on Maverick is slow ("much slower" than vLLM) (U7) | high | long waits on stage | the thinking animation; replay for the live show; timing shown, not hidden |
 | FlashProve is research and "not maintained" | certain | low | pin the commit; no reliance on upstream changes |
 | Wi-Fi at venues | high | medium | replay mode needs no network; a travel router |
@@ -158,9 +171,9 @@ What we don't say:
 1. **Proving hardware: one H100.** Slower is fine. Proofs are not made on the fly during
    development: until the full flow works end to end, the duck checks a proof generated ahead of
    time (replay mode). See the note on route 5 in RESEARCH §2.3.
-2. **Shipping image** on the demo duck: ssh over the head's USB-C link, or Wi-Fi after the 5 s
-   face-button hold; `/etc` is read-only, so everything lives under `/var/lib/robot/zkduck/`.
-3. **License: Apache-2.0.**
-4. **"First ever" goes in the title**, written "to our knowledge, the first…", with the prior-work
-   search linked.
+2. **Shipping image** on the demo duck: ssh over Wi-Fi after the 5 s face-button hold (the USB-C
+   data port is inside the head); `/etc` is read-only, so everything lives under `/var/lib/robot/zkduck/`.
+3. **Licence: Apache-2.0.**
+4. **"First ever" goes in the title**, written "to our knowledge, the first…", with the [prior-work
+   search](PRIOR_ART.md) linked.
 5. **Public name: ZK-Duck.**

@@ -3,6 +3,41 @@
 Status: draft v0.1 · Date: 2026-12-19 · Companion to [PRD.md](PRD.md). Facts cite
 [RESEARCH.md](RESEARCH.md), and the verification choice is [ADR 0001](adr/0001-verify-natively-on-the-duck.md).
 
+> **Built so far (2026-12-22): section 0.** Sections 1 to 7 describe the later live-oracle version. Where they differ from section 0,
+> section 0 and [ADR 0002](adr/0002-qr-cards-and-a-dev-proof.md) count.
+
+## 0. As built: two cards
+
+| Part | What it does |
+|---|---|
+| `cards/make.py` (laptop) | From one proof: `trust/`, one folder a card, the printed sheet, and `KEY.txt` |
+| `qrscan/` (duck, Rust, `rqrr`) | Brightness on stdin, QR texts on stdout |
+| `zkduck/zkduck.py` (duck, stdlib) | Scan, check, decide, act, journal |
+| `deploy/` | `bundle.sh` builds in the arm64 VM, with a pinned standalone Python; `deploy.sh` installs and runs `selftest` |
+| `oracle/` | `ask.sh` (our question), `prove.sh` (the provider's side), `build.sbatch`, `toy.sbatch`, `full.sbatch` (never run) |
+| `fixtures/` | The dev proof, by its SHA-256; not in git |
+
+One card, step by step:
+
+1. `media.frame` → `qrscan`. A frame with two different cards is ignored. A card is read again once it was out of view for 5 s.
+2. Blue light and the curious emotion while the check runs.
+3. `reply.json` and `folder/proof` must hash to the card's name, and the reply must be a list of tokens.
+4. The request is the duck's own `trust/question.json` plus those tokens. FlashProve's `check.py --exact` runs on it, at nice 10, first in
+   line for the OOM killer, for 180 s at most.
+5. Trusted: exit 0, a last line that starts with `PASSED`, and none of the marks of section 3, step 8 (two are let through under
+   `"unkept": true`, ADR 0002). Anything else, exceptions included, is refused.
+6. The plan: up to 3 actions, separated by commas, all on the allowlist, from the proved reply; or `fixed_plan` (ADR 0002).
+7. Trusted: green, yes, excited, the plan. Refused: red, no, sad, and no move. robotd's safety layer still has the last word, and the
+   duck never stands up by itself: Start on the pad does that.
+8. One line in `journal.jsonl`: `t, card, verdict, plan, mode, unkept, exit, last_line, plan_from, reason, verify_s, peak_mb`.
+
+On the duck: `/var/lib/robot/zkduck/{zkduck.py,qrscan,python,fp,trust,cards,MANIFEST,journal.jsonl}`. `MANIFEST` has every file's
+SHA-256 and is checked at install, not at each start.
+
+`make test` unpacks that bundle in the VM and runs it with its own Python in 400 MB without swap, against fake `robotd` and `mediad`
+sockets and drawn camera frames, with the real proof. Crash, OOM, timeout, unparsable output, every other exit code, wrong digests,
+another question and broken cards each have a test that ends in a refusal.
+
 ## 1. System at a glance
 
 ```text
@@ -203,8 +238,8 @@ make duck-check    # S1 again, on the installed bundle
 - Everything lives under `/var/lib/robot/zkduck/`, the only tree that survives reboots and updates
   on the shipping image ([RESEARCH §1.4](RESEARCH.md#14-the-software-interface)).
 - No change to Pollen's daemons, no dev signing key, no `dev-push.sh`.
-- On a shipping image, ssh goes over the head's USB-C link, or over Wi-Fi after the 5 s face-button
-  hold ([RESEARCH §1.5](RESEARCH.md#15-getting-code-onto-the-duck)).
+- On a shipping image, ssh goes over Wi-Fi after the 5 s face-button hold; the USB-C data port is
+  inside the head ([RESEARCH §1.5](RESEARCH.md#15-getting-code-onto-the-duck)).
 - v0 runs `zkduck` from an ssh session. A systemd unit is a later step, and only on the dev image,
   because `/etc` is read-only on the shipping image.
 - Uninstall: delete `/var/lib/robot/zkduck/`.

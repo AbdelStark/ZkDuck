@@ -1,0 +1,13 @@
+[package]
+name = "qrscan"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[dependencies]
+# The QR reader Pollen's duckctl uses, at the version in microduck's Cargo.lock.
+rqrr = { version = "=0.11.0", default-features = false }
+
+[profile.release]
+strip = true
+panic = "abort"

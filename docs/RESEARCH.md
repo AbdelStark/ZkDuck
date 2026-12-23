@@ -48,6 +48,7 @@ Software facts therefore come from the [microduck repository](https://github.com
 | OS (dev image) | Armbian 26.2.x, Debian 13 (Trixie) userland, Rockchip BSP kernel 6.1.115 | `docs/design/updater-design.md` |
 | OS (shipping image) | `microduck_yocto`, A/B slots, read-only `/` | `docs/design/architecture.md`, "The shape of it" |
 | Wireless | "Wi-Fi and Bluetooth" | Hardware page |
+| Size and weight | "25 cm tall", "825 g" | Hardware page, "The datasheet" |
 | Battery | NP-F550, 7.2 V, 3200 mAh, "Up to 3 hours, depending on use" | Hardware page, "Power" |
 
 **What this means for us:** the board has no usable GPU, and the 1 GB of RAM is shared with the
@@ -69,8 +70,8 @@ From the [hardware page](https://pollen-robotics.com/microduck/hardware/), "The 
 
 From `docs/design/architecture.md`, "The shape of it":
 
-- Daemons talk over **JSON-RPC 2.0 on Unix sockets, one object per line**. "Every client — the app,
-  the console, the gamepad, your script — sends exactly the same calls."
+- Daemons talk over **JSON-RPC 2.0 on Unix sockets, one object per line**. Every client, whether the
+  app, the console, the gamepad or a script of your own, "sends exactly the same calls."
 - **`robotd` is the only thing that touches the robot.** Clients send *intents* ("go this fast",
   "look there", "stand up"), and the safety layer inside `robotd` decides what can run. Socket:
   `/run/robotd.sock`.
@@ -92,8 +93,15 @@ example from `docs/robot/cheatsheet.md`:
 `emotion.rs` row). The exact parameters of each method must be read from `duck-ipc-proto` before
 we implement. See Unknowns U5.
 
+**Read from the source for the QR demo** (microduck at the commit above): `media.frame` on `/run/mediad/media.sock` answers with a
+header line and then raw UYVY bytes; `robot.do {skill}` answers `{accepted, reason}` and is refused while the policy isn't driving;
+`robot.move` must be repeated within `deadman_ms` = 500; `robot.flashlight {on, color}`; both sockets are `root:robot` 0660. The
+shipped emotions include curious, yes, excited, no and sad (`robotd/emotions/`). **The shipping image has no Python**
+(`docs/design/remote-webrtc.md`), so our bundle brings its own.
+
 The FAQ, "Gamepad and moves", says the **Y button "does nothing yet: it is free for a move of your
-own."** We use it as the duck's "ask the oracle" button.
+own."** In the source it ships bound to
+the `excited` emotion, so the two disagree. The QR demo doesn't use it.
 
 ### 1.5 Getting code onto the duck
 
@@ -101,7 +109,12 @@ own."** We use it as the duck's "ask the oracle" button.
   head's USB-C link (`microduck@192.168.42.1`)**, never on Wi-Fi. Holding the face button for 5 s
   opens Wi-Fi ssh for 30 minutes, and the RADIO LED blinks blue while it is open. Over USB,
   `sudo touch /run/microduck-ssh-wifi` opens it until reboot. The dev image keeps ssh open on Wi-Fi
-  (`docs/robot/duckctl.md`, `duckctl ssh`). The FAQ, "What the lights mean", confirms the blinking
+  (`docs/robot/duckctl.md`, `duckctl ssh`). **The USB-C data port is inside the head**: "reaching it
+  means opening the head, which is for developers" (same page). The outside USB-C is the charger's,
+  with no data lines on the V0.1 schematic (`docs/design/factory-provisioning.md`). So we use Wi-Fi.
+  The shipping image's login is published in
+  [microduck_yocto](https://github.com/pollen-robotics/microduck_yocto/tree/457af13)'s README, and
+  that account is in the groups `robot` and `sudo` (`recipes-core/images/microduck-image.bb`). The FAQ, "What the lights mean", confirms the blinking
   blue: "SSH access is open on the Wi-Fi, for developers".
 - **`duckctl`** finds the robot over Bluetooth and wraps `ssh`/`scp`. It caches addresses in
   `~/.cache/duckctl/addresses` (`docs/robot/duckctl.md`).
@@ -160,10 +173,10 @@ From `proved/README.md`, "The verifier", and `README.md`, "Hardware and software
 
 | Build | One reply at 1K, fastest | Peak memory |
 |---|---|---|
-| x86-64 v4, 1 core | 0.2–0.3 s | "v4 takes up to 0.7 GB" |
-| x86-64 plain, 1 core | 0.8–1.2 s | — |
-| `fv.wasm` (browser) | 0.3–0.5 s, 8 threads | "fv.wasm 0.8" GB |
-| `check.py` (whole client) | — | "check.py on v4 took 1.5 GB at most" |
+| x86-64 v4, 1 core | 0.2 to 0.3 s | "v4 takes up to 0.7 GB" |
+| x86-64 plain, 1 core | 0.8 to 1.2 s | n/a |
+| `fv.wasm` (browser) | 0.3 to 0.5 s, 8 threads | "fv.wasm 0.8" GB |
+| `check.py` (whole client) | n/a | "check.py on v4 took 1.5 GB at most" |
 | Safari, one thread, 32 greedy replies | 1.4 and 2.6 s | "under 0.5 GB" |
 
 Commit proofs add 0.03 to 0.3 s and are checked once per key, then kept. The verifier key and
@@ -172,7 +185,7 @@ programs ("fetched once") are 6.2 MB for fastest at 1K, and a batch proof is abo
 
 **Our estimate, to be measured:** the Cortex-A55 is an in-order core, several times slower than a
 Xeon core. One check at 1K should take seconds, not minutes, which is fine for a demo. Peak memory
-of 0.5–1.5 GB against 1 GB of shared RAM is **the main technical risk** (Unknown U1).
+of 0.5 to 1.5 GB against 1 GB of shared RAM is **the main technical risk** (Unknown U1).
 
 ### 2.3 What proving costs (the oracle side)
 
@@ -183,8 +196,8 @@ From `README.md`, "Hardware and software":
 | 1. Stored example | Linux x86-64/arm64, Python + numpy | First proof verified on the duck |
 | 2. Browser | Route 1 + Node 22.10 | Audience verifies on their phones (P2) |
 | 3. Toy on CPU | x86-64 with AVX2, g++ 13, torch, 24 GB RAM | Dev loop and CI fixtures (toy weights prove nothing) |
-| 4. Toy on GPUs | 1–2 H100, CUDA 13.4 | Faster toy |
-| 5. Full size | 8 × H100 80 GB with ECC, 2 TB RAM, no swap, up to 3.5 TB disk, 1–3 h after builds | The hero demo with real Llama 4 Maverick |
+| 4. Toy on GPUs | 1 to 2 H100, CUDA 13.4 | Faster toy |
+| 5. Full size | 8 × H100 80 GB with ECC, 2 TB RAM, no swap, up to 3.5 TB disk, 1 to 3 h after builds | The hero demo with real Llama 4 Maverick |
 
 Other facts: "A request alone takes a whole batch, with filler" (`ARCHITECTURE.md`, exception 12).
 The provider erases replies and proofs after a day by default (`guide/client.md`).
@@ -225,15 +238,31 @@ its own `fv.wasm` (route 2). Its design ideas are still useful to us: "It never 
 the native verifier rejects", hostile-input limits, and "every way a run can go wrong … ends in
 `NOT CHECKED`, never in a pass".
 
+### 2.6 Measured on the Maverick dev proof (2026-12-22)
+
+The dev proof `flashprove2-maverick-slot1-req0` (513 prompt and 512 reply tokens, score 0) in our Debian 13 arm64 VM on an M4 Max:
+
+| What | Result |
+|---|---|
+| Honest | exit 0, `PASSED (an unlisted verifier key: not shown sound until Lean keeps it, … without the proved verifier, …)` |
+| One reply token, the seed or the prompt changed; reply cut; a proof byte flipped; proof empty | each exit 1, `NO` |
+| Without `--unkept` | exit 3, `NO VERDICT` |
+| Whole check, 1 / 2 / 4 / 8 cores | 1.56 / 0.95 / 0.61 / 0.50 s |
+| Peak of the cgroup (all processes, page cache), capped at 400 MB without swap | 253 MB, no OOM |
+
+**These are not duck numbers.** An A55 is much slower than an M4 core: see U1 for the duck. Because the key
+is unlisted, `--unkept` makes check.py ask FlashProve's *unproved* tool (`guide/client.md`, item 5), so the time and memory of the
+proved verifier `fv` on a full-size proof are still unknown on arm64.
+
 ## 3. Options for verifying on the duck
 
 | Option | Memory on the duck | Speed | Trust | Verdict |
 |---|---|---|---|---|
-| **A. Native `fv` (arm64 + AES, or plain) driven by `check.py`** | 0.7–1.5 GB on x86; to be measured on arm64 | best | the full client, as FlashProve intends | **Chosen** ([ADR 0001](adr/0001-verify-natively-on-the-duck.md)) |
+| **A. Native `fv` (arm64 + AES, or plain) driven by `check.py`** | 0.7 to 1.5 GB on x86; to be measured on arm64 | best | the full client, as FlashProve intends | **Chosen** ([ADR 0001](adr/0001-verify-natively-on-the-duck.md)) |
 | B. Native, one batch: `./fp verify VK COMMITMENTS FOLDER --requests REQUESTS --exact` | lower (no HOME bookkeeping), to be measured | same | same verifier; the duck writes REQUESTS with `./fp request` | Fallback if A doesn't fit |
 | C. `fv.wasm` under wasmtime on the duck | "less than 4 GiB", 0.8 GB in browsers | slower, plus a JIT | adds the WASM engine to the trusted base | No gain on the duck. Use it for phones (P2) |
-| D. Port to the NPU | — | — | — | Not applicable: the NPU runs neural nets, the verifier is hashing and field arithmetic |
-| E. Check on a laptop next to the duck | — | — | breaks the claim | **Out.** The claim is verification *on the robot* |
+| D. Port to the NPU | n/a | n/a | n/a | Not applicable: the NPU runs neural nets, the verifier is hashing and field arithmetic |
+| E. Check on a laptop next to the duck | n/a | n/a | breaks the claim | **Out.** The claim is verification *on the robot* |
 
 ## Unknowns
 
@@ -241,13 +270,16 @@ Each unknown becomes a Phase 0 spike in [SPEC.md](SPEC.md#9-phase-0-spikes).
 
 | # | Unknown | Why it matters | How we find out |
 |---|---|---|---|
-| U1 | Peak RSS and time of `check.py`/`fv` on the RK3566 | 1 GB shared RAM | Run route 1 on the duck under `/usr/bin/time -v` |
-| U2 | Whether the A55 reports `aes` in `/proc/cpuinfo` | picks the arm64 fast build or `plain` | `grep -o aes /proc/cpuinfo` |
-| U3 | Python version on the shipping image. **check.py needs no numpy** ([S1](spikes/S1.md)); `run/call.py` still needs numpy and tokenizers | `check.py` and `run/call.py` are Python | `python3 --version` on the shipping image |
-| U4 | Free space and write rules under `/var/lib/robot` on the shipping image | where ZK-Duck lives | `df -h /var/lib/robot` |
-| U5 | Exact params of `robot.do`, `robot.flashlight`, `robot.sound`, and the emotion names | the duck's reactions | read `duck-ipc-proto` and `robotd/src` |
-| U6 | Whether a third-party process may connect to `/run/robotd.sock` and `/run/padd/pad.sock` (permissions, group) | the app's only way to act | `ls -l /run/robotd.sock`, try as `microduck` |
+| U1 | **Measured on the duck, 2026-12-23** (`make deploy`): the genuine dev proof took 6.55 s and the forged one 7.21 s, checked one after the other with the camera loop off. The largest process peaked at 151 MB; all processes together were not measured there (253 MB in the VM, §2.6). 713 of 964 MB were available before the check, and there is no swap | 1 GB shared RAM | **With the camera and the emotions running: 6.1 to 6.9 s** (`evidence/2026-12-23-first-run/run.log`). Left: the memory of all processes together |
+| U2 | **Answered: yes**, `aes` is in `/proc/cpuinfo` on the duck (2026-12-23) | picks the arm64 fast build or `plain` | `grep -o aes /proc/cpuinfo` |
+| U3 | **Answered: none on the shipping image** (§1.4). The bundle has Python 3.13; check.py needs no numpy ([S1](spikes/S1.md)) | `check.py` and `run/call.py` are Python | `python3 --version` on the shipping image |
+| U4 | **Answered on the duck, 2026-12-23**: 47 GB free of 49 GB; the folder belongs to root, so the first install needs `sudo` | where ZK-Duck lives | `df -h /var/lib/robot` |
+| U5 | **Read from the source** (§1.4); the speeds and times in `ACTIONS` are untuned | the duck's reactions | read `duck-ipc-proto` and `robotd/src` |
+| U6 | **Answered on the duck, 2026-12-23**: yes. Both sockets are `srw-rw----` with group `robot`, and `microduck` is in it. The demo then drove the robot through them | the app's only way to act | `ls -l /run/robotd.sock`, `id` |
 | U7 | Proof latency for one exact request on Maverick (fastest, 1K) | the demo's wait | route 5 run, timed |
-| U8 | Access to 8 × H100 80 GB with 2 TB RAM for route 5 | the hero demo | ask the cluster owner |
-| U9 | Whether the robot's 6.1 BSP kernel is enough for the verifier ("The tests need Linux 6.2 or newer" applies to tests, maybe not to `fv`) | runtime | run it |
+| U8 | Access to 8 × H100 80 GB with 2 TB RAM for route 5 | the hero demo | ask whoever runs the cluster |
+| U9 | **Answered: it is enough.** The verifier ran on the duck and gave both answers (2026-12-23) | runtime | run it |
 | U10 | Whether a FlashProve "door" (service) can be reached from the duck's LAN, or needs a tunnel | networking | route "all toy" with the duck as client |
+| U11 | A local disk with 3.5 TB free on the 8 × H100 machine. A network disk won't do: FlashProve refuses it for PRF keys (`faults.py`) | the full-size run can't start without it | together with U8 |
+| U12 | What Maverick answers to `oracle/prompt.txt`. Llama 3.1 8B, greedy, gave `BACK_UP, DANCE, SIT`; two other wordings gave worse plans | the genuine card's order | the full-size run |
+| U13 | How far away and in what light the head camera reads a card. It read both printed cards, twice, indoors on the floor (2026-12-23); the distance wasn't measured | the demo's staging | on the duck, with the printed sheet |

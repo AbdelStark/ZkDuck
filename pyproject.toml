@@ -1,0 +1,35 @@
+# Development tools only: nothing here is installed on the duck, whose Python has the standard library alone.
+[project]
+name = "zk-duck"
+version = "0.1.0"
+description = "A robot duck that checks a FlashProve 2 proof of an LLM inference on its own board before it acts"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+
+[dependency-groups]
+dev = ["mypy", "ruff", "segno==1.6.6", "shellcheck-py"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 150
+target-version = "py312"
+extend-exclude = ["third_party", "fixtures", "out"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = [
+  "E501", # the formatter sets the width of code; long strings stay whole
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402"] # the module under test is imported from the installed bundle
+
+[tool.mypy]
+files = ["zkduck/zkduck.py", "cards/make.py", "scripts/s1/run.py"]
+python_version = "3.12"
+platform = "linux" # where the duck runs
+check_untyped_defs = true # not strict: single-file scripts, whose signatures carry no annotations
+mypy_path = "zkduck"

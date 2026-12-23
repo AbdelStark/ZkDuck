@@ -1,0 +1,10 @@
+Bootstrap: docker
+From: nvcr.io/nvidia/cuda:13.4.3-devel-ubuntu24.04
+
+# What FlashProve's README asks for ("Hardware and software"): g++ 13, make, CUDA 13.4+, uv, elan's needs.
+# Python packages, Rust, Lean and CUTLASS go to $ZK/home, by oracle/build.sbatch.
+%post
+    apt-get update
+    apt-get install -y --no-install-recommends g++-13 g++ make python3 python3-venv python3-dev rustup \
+        xz-utils git curl ca-certificates zstd unzip util-linux file libgmp-dev clang lld
+    curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin INSTALLER_NO_MODIFY_PATH=1 sh

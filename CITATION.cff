@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "ZK-Duck: a robot that checks a proof of an LLM inference on its own board before it acts"
+abstract: "A Microduck robot reads a printed QR card, checks a FlashProve 2 proof of a Llama 4 Maverick inference on its own 1 GB Arm board, and acts only if the check passes."
+type: software
+authors:
+  - alias: AbdelStark
+repository-code: "https://github.com/AbdelStark/ZkDuck"
+license: Apache-2.0
+version: "0.1.0"
+keywords:
+  - verifiable-inference
+  - zero-knowledge-proofs
+  - robotics

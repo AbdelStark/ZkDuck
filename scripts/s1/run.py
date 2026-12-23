@@ -28,8 +28,9 @@ def inventory():
     meminfo = dict(line.split(":", 1) for line in Path("/proc/meminfo").read_text().splitlines())
     cpuinfo = Path("/proc/cpuinfo").read_text()
     try:
-        os_name = next(l.split("=", 1)[1].strip('"') for l in Path("/etc/os-release").read_text().splitlines()
-                       if l.startswith("PRETTY_NAME="))
+        os_name = next(
+            line.split("=", 1)[1].strip('"') for line in Path("/etc/os-release").read_text().splitlines() if line.startswith("PRETTY_NAME=")
+        )
     except (OSError, StopIteration):
         os_name = "unknown"
     disk = shutil.disk_usage(HERE)
@@ -50,18 +51,23 @@ def inventory():
 def check(given, cores=None):
     """Run check.py once on a fresh cache; return exit code, last line, seconds, peak RSS in MB."""
     with tempfile.TemporaryDirectory() as cache:
-        args = [sys.executable, "-I", "check.py", STORED / "kit", STORED / "ids", given,
-                "--requests", STORED / "requests", "--toy"]
+        args: list[str | Path] = [sys.executable, "-I", "check.py", STORED / "kit", STORED / "ids", given, "--requests", STORED / "requests", "--toy"]
         pin = (lambda: os.sched_setaffinity(0, cores)) if cores else None
         start = time.monotonic()
-        proc = subprocess.Popen(args, cwd=FP, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                                env=os.environ | {"XDG_CACHE_HOME": cache}, preexec_fn=pin)
+        proc = subprocess.Popen(
+            args, cwd=FP, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=os.environ | {"XDG_CACHE_HOME": cache}, preexec_fn=pin
+        )
+        assert proc.stdout
         out = proc.stdout.read()
         _, status, usage = os.wait4(proc.pid, 0)  # usage covers the check and every child it waited on
         seconds = time.monotonic() - start
     lines = out.strip().splitlines() or [""]
-    return {"exit": os.waitstatus_to_exitcode(status), "last_line": lines[-1],
-            "seconds": round(seconds, 3), "peak_rss_mb": round(usage.ru_maxrss / 1024, 1)}
+    return {
+        "exit": os.waitstatus_to_exitcode(status),
+        "last_line": lines[-1],
+        "seconds": round(seconds, 3),
+        "peak_rss_mb": round(usage.ru_maxrss / 1024, 1),
+    }
 
 
 def main():
@@ -88,8 +94,7 @@ def main():
         for key, value in report["inventory"].items():
             print(f"{key:>14}: {value}")
         for name, r in report["runs"].items():
-            print(f"\n{name}: exit {r['exit']} (wanted {r['wanted_exit']}), {r['seconds']} s, "
-                  f"peak {r['peak_rss_mb']} MB\n  {r['last_line']}")
+            print(f"\n{name}: exit {r['exit']} (wanted {r['wanted_exit']}), {r['seconds']} s, peak {r['peak_rss_mb']} MB\n  {r['last_line']}")
         print("\n" + report["verdict"])
     sys.exit(0 if good else 1)
 

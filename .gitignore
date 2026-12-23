@@ -3,3 +3,11 @@ out/
 __pycache__/
 .venv/
 .DS_Store
+fixtures/*
+!fixtures/SHA256SUMS
+target/
+
+# The videos show the duck's setup code (the sticker on its head), which lets anyone talk to the robot
+evidence/**/*.[mM][oO][vV]
+evidence/**/*.[mM][pP]4
+# and no video belongs in git: releases carry them

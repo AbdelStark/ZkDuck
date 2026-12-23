@@ -1,0 +1,15 @@
+ssh -t microduck@<duck-ip> /var/lib/robot/zkduck/python/bin/python3 /var/lib/robot/zkduck/zkduck.py run
+microduck@<duck-ip>'s password: 
+14:48:18 show me a card
+14:48:31 card af702d590565ffae: checking its proof here, on the duck
+14:48:41 [replay] PASSED (an unlisted verifier key: not shown sound until Lean keeps it, the safeguard on trust, without Lean, without the proved verifier, tokens, seed and limit as given, one by one)
+14:48:41 YES in 6.89 s. Plan: TURN_LEFT, DANCE (the duck's own, since this proof's text holds no order)
+14:49:03 card 08dda10942082806: checking its proof here, on the duck
+14:49:09 [replay] NO: of proof the verifier says NO: line 17074 (input, ), request 8: request 8 does not lead to the batch's root (an unlisted verifier key: not shown sound until Lean keeps it) (without the proved verifier)
+14:49:09 NO in 6.34 s: the proof isn't valid
+14:50:07 card af702d590565ffae: checking its proof here, on the duck
+14:50:17 [replay] PASSED (an unlisted verifier key: not shown sound until Lean keeps it, the safeguard on trust, without Lean, without the proved verifier, tokens, seed and limit as given, one by one)
+14:50:17 YES in 6.82 s. Plan: TURN_LEFT, DANCE (the duck's own, since this proof's text holds no order)
+14:50:34 card 08dda10942082806: checking its proof here, on the duck
+14:50:40 [replay] NO: of proof the verifier says NO: line 17074 (input, ), request 8: request 8 does not lead to the batch's root (an unlisted verifier key: not shown sound until Lean keeps it) (without the proved verifier)
+14:50:40 NO in 6.1 s: the proof isn't valid

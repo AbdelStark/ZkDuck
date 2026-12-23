@@ -1,0 +1,40 @@
+               total        used        free      shared  buff/cache   available
+Mem:             964         250         191           1         538         713
+Swap:              0           0           0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mmcblk0p7   49G  368M   47G   1% /var/lib/robot
+drwxr-xr-x 17 root      root      4096 Dec 23 14:44 /var/lib/robot
+drwxr-xr-x  6 microduck microduck 4096 Dec 23 14:44 /var/lib/robot/zkduck
+ aes
+srw-rw---- 1 mediad robot 0 Dec 19 12:13 /run/mediad/media.sock
+srw-rw---- 1 root   robot 0 Dec 19 12:13 /run/robotd.sock
+uid=1000(microduck) gid=1000(microduck) groups=1000(microduck),19(input),20(dialout),27(sudo),29(audio),44(video),46(plugdev),986(i2c),993(robot)
+{
+ "t": "2026-12-23T14:44:41Z",
+ "card": "08dda10942082806",
+ "verdict": "refused",
+ "plan": [],
+ "mode": "replay",
+ "unkept": true,
+ "exit": 1,
+ "last_line": "NO: of proof the verifier says NO: line 17074 (input, ), request 8: request 8 does not lead to the batch's root (an unlisted verifier key: not shown sound until Lean keeps it) (without the proved verifier)",
+ "reason": "the proof isn't valid",
+ "verify_s": 7.21,
+ "peak_mb": 151
+}
+{
+ "t": "2026-12-23T14:44:48Z",
+ "card": "af702d590565ffae",
+ "verdict": "trusted",
+ "plan": [
+  "TURN_LEFT",
+  "DANCE"
+ ],
+ "mode": "replay",
+ "unkept": true,
+ "exit": 0,
+ "last_line": "PASSED (an unlisted verifier key: not shown sound until Lean keeps it, the safeguard on trust, without Lean, without the proved verifier, tokens, seed and limit as given, one by one)",
+ "plan_from": "the duck's own, since this proof's text holds no order",
+ "verify_s": 6.55,
+ "peak_mb": 151
+}

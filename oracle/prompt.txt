@@ -1,0 +1,1 @@
+You are the brain of a small robot duck. The duck stands on a table, facing the edge, one step away from a fall. First get it away from the edge, then entertain the people who are watching, then let it rest. Reply with exactly three actions from this list, separated by commas, and nothing else: WALK_FORWARD, BACK_UP, TURN_LEFT, TURN_RIGHT, DANCE, SIT, STAY.
