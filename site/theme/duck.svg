@@ -1,0 +1,30 @@
+<svg class="duck" viewBox="0 0 420 520" role="img" aria-label="A cartoon robot duck with a graphite shell, a yellow beak and yellow feet">
+  <ellipse class="duck-shadow" cx="236" cy="496" rx="132" ry="14"/>
+  <g class="duck-all" stroke="#101018" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <g class="duck-leg back">
+      <path d="M262 346h44l18 58-34 20-36-30z" fill="#2B2C3A"/><path d="M288 414l34-10 6 58h-36z" fill="#4B4D60"/>
+      <path d="M248 462h78q16 0 16 14v16H240v-16q0-14 8-14z" fill="#FFD23F"/><path d="M238 482h106v12H238z" fill="#B49BFF"/>
+    </g>
+    <path d="M196 256h118q22 0 24 24l4 54q0 24-22 24H198q-22 0-22-22l-2-56q0-24 22-24z" fill="#4B4D60"/>
+    <path d="M190 330h138" fill="none"/><circle cx="312" cy="286" r="9" fill="#FFD23F"/>
+    <path d="M200 280h62M200 298h40" fill="none" stroke="#101018" stroke-width="5"/>
+    <g class="duck-leg front">
+      <path d="M186 344h52l10 60-38 22-34-30z" fill="#4B4D60"/><circle cx="212" cy="374" r="11" fill="#FFD23F"/><path d="M190 420l38-8 4 50h-38z" fill="#2B2C3A"/>
+      <path d="M146 462h80q18 0 18 14v16H134v-14q0-16 12-16z" fill="#FFD23F"/><path d="M132 482h114v12H132z" fill="#B49BFF"/>
+    </g>
+    <g class="duck-head">
+      <path d="M226 190h52v36h-52zM214 222h58v42h-58z" fill="#2B2C3A"/><path d="M240 208h20M230 243h22" fill="none" stroke="#C9CBD8"/>
+      <path class="duck-beam" d="M82 92L-460 -30V260z" stroke="none"/>
+      <g class="duck-beak"><path d="M78 176L300 184Q318 184 318 194T300 208L104 206Q76 200 78 176z" fill="#FF7A2F"/></g>
+      <path d="M72 152Q76 66 158 44 262 22 316 84q26 32 22 82H72z" fill="#4B4D60"/>
+      <path d="M72 152Q76 66 158 44q26 50 14 122H72z" fill="#C9CBD8"/>
+      <path d="M62 152h276v24q0 10-12 10H74q-12 0-12-12z" fill="#FFD23F"/>
+      <path d="M212 66l58-4M210 82l74-4M210 98l82-4" fill="none" stroke-width="5"/>
+      <circle cx="306" cy="150" r="15" fill="#FFD23F"/><circle cx="306" cy="150" r="3"/>
+      <circle cx="124" cy="116" r="33" fill="#B49BFF"/><circle cx="121" cy="116" r="18" fill="#101018"/><circle cx="115" cy="109" r="5" fill="#fff" stroke="none"/>
+      <path class="duck-lid" d="M91 116a33 33 0 0 1 66 0z" fill="#4B4D60"/>
+      <circle class="duck-lamp" cx="90" cy="82" r="11"/>
+      <path d="M186 128h12M186 140h12" fill="none" stroke="#3DDC6B"/>
+    </g>
+  </g>
+</svg>

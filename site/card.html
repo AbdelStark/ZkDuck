@@ -1,0 +1,13 @@
+<!doctype html><!-- The social card and the README's banner: make card -->
+<meta charset="utf-8"><link rel="stylesheet" href="../out/site/css/site.css">
+<style>
+body { width: 1280px; height: 640px; overflow: hidden; background: var(--dots), var(--yellow); }
+.copy-side { position: absolute; left: 64px; top: 104px; width: 640px; } .copy-side .shout { font-size: 150px; line-height: 1; } .copy-side p { margin: 34px 0 0; font-size: 31px; font-weight: 600; line-height: 1.35; }
+.panel { position: absolute; left: 740px; top: 56px; width: 470px; height: 468px; border: 6px solid var(--ink); background: var(--cyan); box-shadow: 12px 12px 0 var(--ink); }
+.panel .duck { position: absolute; left: 92px; top: 14px; width: 400px; max-height: none; height: 440px; }
+.panel .qr-card { position: absolute; left: -58px; top: 190px; width: 176px; rotate: -7deg; padding: 14px; } .panel .qr-card img { max-width: none; }
+.tape { position: absolute; left: -20px; bottom: 6px; margin: 0; width: 1320px; } .tape div { animation: none; } .tape span { font-size: 25px; padding: 9px 0; }
+</style>
+<div class="copy-side"><h1 class="shout">No proof,<br><span class="pop">no dance.</span></h1><p>ZK-Duck: a robot that checks a proof of an AI's answer on its own board before it acts.</p></div>
+<div class="panel" data-state="idle"><!--duck--><div class="qr-card"><img src="../out/site/img/qr-a.svg"></div></div>
+<div class="tape"><div><span>825 grams</span><span>4 Arm cores</span><span>1 GB of memory</span><span>No GPU</span><span>FlashProve 2</span><span>Microduck</span><span>Apache-2.0</span></div></div>

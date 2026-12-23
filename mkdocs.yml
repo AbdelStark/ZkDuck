@@ -1,0 +1,44 @@
+site_name: ZK-Duck
+site_url: https://abdelstark.github.io/ZkDuck/
+site_description: A robot duck that checks a proof of an AI's answer on its own 1 GB board, and refuses to act without one.
+repo_url: https://github.com/AbdelStark/ZkDuck
+docs_dir: docs
+site_dir: out/site
+theme:
+  name: null
+  custom_dir: site/theme
+  search_index_only: true
+  include_search_page: false
+  static_templates: [404.html]
+hooks: [site/hooks.py]
+plugins: [search]
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: { permalink: "#", permalink_title: Link to this section, toc_depth: 2-3 }
+  - fenced_code
+  - codehilite: { guess_lang: false }
+validation:
+  links: { anchors: warn, unrecognized_links: warn }
+nav:
+  - Home: index.md
+  - Try it:
+      - Quickstart: quickstart.md
+      - On a real duck: on-a-duck.md
+      - Troubleshooting: troubleshooting.md
+  - Understand it:
+      - How it works: how-it-works.md
+      - What a yes means: what-a-yes-means.md
+      - The first run: first-run.md
+      - Prior art: PRIOR_ART.md
+  - Under the shell:
+      - Technical spec: SPEC.md
+      - Research notes: RESEARCH.md
+      - "Spike S1: the verifier": spikes/S1.md
+      - "ADR 1: check on the duck": adr/0001-verify-natively-on-the-duck.md
+      - "ADR 2: cards and verifier": adr/0002-qr-cards-and-a-dev-proof.md
+  - The bigger plan:
+      - The story: STORY.md
+      - Requirements: PRD.md

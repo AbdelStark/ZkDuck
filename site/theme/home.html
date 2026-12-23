@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block main %}
+{%- macro card(letter, word) %}
+<button class="qr-card card-{{ letter }}" type="button" data-card="{{ letter }}" disabled>
+  <span class="qr-top">Llama 4 Maverick wrote this</span>
+  <img src="{{ ('img/qr-' ~ letter ~ '.svg')|url }}" alt="" width="120" height="120">
+  <span class="qr-text">“Take <mark>{{ word }}</mark> care of her.”</span>
+  <span class="qr-go">Show card {{ letter|upper }}</span>
+</button>
+{%- endmacro %}
+{%- macro icon(name) %}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">{{ {"yes": '<path d="m4 13 5 5L20 6"/>', "no": '<path d="M5 5l14 14M19 5 5 19"/>', "go": '<path d="M4 12h15M13 6l6 6-6 6"/>'}[name] }}</svg>{% endmacro %}
+<main id="content">
+<section class="hero">
+  <div class="hero-copy">
+    <h1 class="shout">No proof,<br><span class="pop">no dance.</span></h1>
+    <p class="lead">A robot duck that checks a proof of an AI's answer <strong>on its own 1&nbsp;GB board</strong>, and refuses to act without one.</p>
+    <p class="actions"><a class="btn big orange" href="{{ 'quickstart/'|url }}">Run it yourself {{ icon("go") }}</a><a class="btn big" href="{{ 'first-run/'|url }}">See the real run</a></p>
+  </div>
+  <div class="stage" data-state="idle">
+    <div class="stage-duck">{% include "duck.svg" %}</div>
+    <div class="cards">
+      <p class="cards-ask">One of these cards is forged. <br>Show the duck one.</p>
+      {{ card("a", "great") }}
+      {{ card("b", "no") }}
+    </div>
+    <div class="readout">
+      <div class="readout-head"><strong class="readout-say" role="status">Show me a card</strong><span class="readout-time" aria-hidden="true"></span><button type="button" class="btn small skip-wait" hidden>Skip the wait</button></div>
+      <pre class="readout-log" tabindex="0" aria-label="The duck's log">show me a card</pre>
+      <p class="readout-note">A replay of the duck's real log of 23 December 2026, at its real speed. No proof is checked in your browser.</p>
+    </div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true"><div>{% for _ in range(2) %}<span>25 cm tall</span><span>825 grams</span><span>4 Arm cores</span><span>1 GB of memory</span><span>No GPU</span><span>One 23 MB proof</span><span>Zero trust in strangers</span>{% endfor %}</div></div>
+
+<section class="band happened">
+  <div class="band-head">
+    <h2 class="shout">It really happened</h2>
+    <p>On 23 December 2026 a real duck read both cards with its own camera and checked both proofs on its own board. Twice in a row, it got both right. To our knowledge, that's the first ZK proof of an AI's inference checked on a robot, by the robot. <a href="{{ 'PRIOR_ART/'|url }}">Here is what we searched.</a></p>
+  </div>
+  {%- macro strip(kind, title, photos, says, time, did) %}
+  <article class="strip {{ kind }}">
+    <h3>{{ title }}</h3>
+    <div class="photos">{% for src, alt in photos %}<img src="{{ ('assets/first-run/' ~ src)|url }}" alt="{{ alt }}" width="1080" height="1920" loading="lazy">{% endfor %}</div>
+    <p class="verdict">{{ icon("yes" if kind == "yes" else "no") }}<code>{{ says }}</code><span>{{ time }}</span></p>
+    <p>{{ did }}</p>
+  </article>
+  {%- endmacro %}
+  <div class="strips">
+    {{ strip("yes", "The real card", [("1-card-A.jpg", "Card A, held up by hand: take great care of her"), ("3-A-checking.jpg", "The duck's face light is blue while it checks"), ("4-A-yes.jpg", "The duck's face light is green")], "PASSED (…)", "6.89 s, then 6.82 s", "Green light, yes, happy, a left turn and a little dance.") }}
+    {{ strip("no", "The forged card", [("2-card-B.jpg", "Card B, held up by hand: take no care of her"), ("5-B-checking.jpg", "The duck's face light is blue while it checks"), ("6-B-no.jpg", "The duck's face light is red")], "NO: …", "6.34 s, then 6.1 s", "Red light, no, sad. It doesn't take a step.") }}
+  </div>
+  <p class="aside">The grey patch covers the sticker on the duck's head: it's the robot's setup code.</p>
+</section>
+
+<section class="band how">
+  <h2 class="shout">One changed word is enough</h2>
+  <ol class="flow">
+    <li class="f1"><h3>A model answers</h3><p>Somewhere else, on machines the duck can't see, Llama 4 Maverick writes a text.</p></li>
+    <li class="f2"><h3>Its host proves it</h3><p><a href="https://github.com/anthropics/FlashProve">FlashProve&nbsp;2</a> makes a proof that this text is what the committed model computes.</p></li>
+    <li class="f3"><h3>A card names the proof</h3><p>The proof is 23&nbsp;MB, far too big for a QR code. So it's already on the duck, and the card says which one to check.</p></li>
+    <li class="f4"><h3>The duck checks it</h3><p>On its own chip, without the model's weights. If the check fails, crashes or hangs, the answer is no.</p></li>
+  </ol>
+  <p><a class="btn big" href="{{ 'how-it-works/'|url }}">Follow a card through the duck {{ icon("go") }}</a></p>
+</section>
+
+<section class="band print">
+  <h2 class="shout">The small print, <span class="pop">in big print</span></h2>
+  <ul>
+    <li><strong>The proof was made earlier.</strong> Only the check runs live.</li>
+    <li><strong>The dance is the duck's own idea.</strong> The proved text is a passage of a novel, not an order.</li>
+    <li><strong>The checker isn't the formally verified one.</strong> The duck's own log says “not shown sound”, and we show it whole.</li>
+    <li><strong>True isn't the same as wise.</strong> A proof says where an answer came from, not that it's a good one.</li>
+  </ul>
+  <p><a class="btn big pink" href="{{ 'what-a-yes-means/'|url }}">What a yes really means {{ icon("go") }}</a></p>
+</section>
+
+<section class="band run">
+  <div>
+    <h2 class="shout">No duck? No problem.</h2>
+    <p>This runs the whole path, from a printed card to the duck's yes or no, with a stand-in for the proof check. You need <a href="https://docs.astral.sh/uv/">uv</a> and <a href="https://rustup.rs">rustup</a>.</p>
+    <p class="actions"><a class="btn big orange" href="{{ 'quickstart/'|url }}">Quickstart {{ icon("go") }}</a><a class="btn big" href="{{ 'on-a-duck/'|url }}">I have a duck</a></p>
+  </div>
+  <div class="codehilite"><pre><code>git clone https://github.com/AbdelStark/ZkDuck.git
+cd ZkDuck
+make check</code></pre></div>
+</section>
+</main>
+{% endblock %}

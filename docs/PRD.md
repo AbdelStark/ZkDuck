@@ -33,7 +33,7 @@ check running on the device that acts on the answer ([what we searched](PRIOR_AR
 |---|---|---|
 | G1 | The duck verifies a FlashProve 2 proof **on its own board** before every action | `check.py` runs on the RK3566. The journal shows the build, time and peak memory |
 | G2 | The duck acts only on trusted answers and visibly refuses the rest | 100% of fox-tampered and non-exact answers refused, in tests and on stage |
-| G3 | A demo anyone can follow in 3 minutes | the [demo script](STORY.md#the-three-minute-demo) runs end to end, on video, without cuts |
+| G3 | A demo anyone can follow in 3 minutes | the [demo script](STORY.md#the-three-minute-demo-later-live-oracle-and-fox) runs end to end, on video, without cuts |
 | G4 | Most of it is testable without a duck or a GPU | unit, contract and toy-verifier tests pass in CI and on a laptop |
 | G5 | Installing on a stock duck takes one command and changes none of Pollen's software | `make deploy` and uninstall by deleting one folder |
 | G6 | Honest claims | every public claim matches [section 8](#8-claims-we-make-and-dont-make) |

@@ -1,4 +1,4 @@
-.PHONY: check fetch vm cards question order-cards bundle test deploy run s1-bundle s1-duck
+.PHONY: check site site-serve card fetch vm cards question order-cards bundle test deploy run s1-bundle s1-duck
 PROOF ?= fixtures/flashprove2-maverick-slot1-req0
 # The dev proof's text holds no order, so the duck gets a plan of its own, and we check with FlashProve's native verifier, without Lean (--unkept).
 CARDS ?= --forge ' great' ' no' --near 'patient: “Take' --plan TURN_LEFT,DANCE --unkept
@@ -13,6 +13,19 @@ check:  # everything CI runs, in the same order, on any machine: no duck, no pro
 	uv run shellcheck -x -S warning deploy/*.sh scripts/*.sh scripts/s1/*.sh oracle/*.sh oracle/*.sbatch tests/run.sh
 	cd qrscan && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo build --locked
 	uv run python tests/test_cards.py
+	$(MAKE) site
+
+site:  # the docs site, in out/site; broken links stop it
+	uv run mkdocs build --strict --quiet
+	uv run python tests/test_site.py
+
+site-serve:  # the same at http://127.0.0.1:8000/ZkDuck/, rebuilt at each change
+	uv run mkdocs serve --watch site
+
+card: site  # docs/assets/social-card.png, from site/card.html
+	python3 -c "from pathlib import Path as P; P('site/card.tmp.html').write_text(P('site/card.html').read_text().replace('<!--duck-->', P('site/theme/duck.svg').read_text()))"
+	"$(CHROME)" --headless --disable-gpu --hide-scrollbars --allow-file-access-from-files --window-size=1280,640 --screenshot=docs/assets/social-card.png file://$(CURDIR)/site/card.tmp.html
+	rm site/card.tmp.html
 
 fetch:
 	scripts/fetch-upstream.sh

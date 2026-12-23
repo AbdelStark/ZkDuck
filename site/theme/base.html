@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set home = page and page.is_homepage %}
+  {%- set title = "ZK-Duck: no proof, no dance" if home else ((page.title ~ " · ZK-Duck") if page else "Lost duck · ZK-Duck") %}
+  {%- set about = (page and page.meta.description) or config.site_description %}
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ about }}">
+  {% if page and page.canonical_url %}<link rel="canonical" href="{{ page.canonical_url }}">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ about }}">
+  <meta property="og:image" content="{{ config.site_url }}assets/social-card.png">
+  <meta property="og:image:alt" content="A cartoon robot duck looks at a card with a QR code. The headline says: No proof, no dance.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FFD23F">
+  <link rel="icon" href="{{ 'img/favicon.svg'|url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ 'fonts/anton.woff2'|url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ 'fonts/archivo.woff2'|url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ 'css/site.css'|url }}">
+</head>
+<body class="{% block body_class %}{% endblock %}" data-base="{{ base_url }}">
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="{{ nav.homepage.url|url }}"><img src="{{ 'img/favicon.svg'|url }}" alt="" width="44" height="44"><span>ZK-Duck</span></a>
+  <nav class="top-links" aria-label="Main">
+    <a href="{{ 'quickstart/'|url }}">Quickstart</a>
+    <a href="{{ 'how-it-works/'|url }}">How it works</a>
+    <a href="{{ 'first-run/'|url }}">The first run</a>
+  </nav>
+  <button class="btn small search-open" type="button" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span>Search</span><kbd>/</kbd></button>
+  <a class="btn small ink" href="{{ config.repo_url }}">GitHub</a>
+  {% block menu_button %}{% endblock %}
+</header>
+{% block main %}{% endblock %}
+<footer class="foot">
+  <div>
+    <p class="foot-line">No proof, no dance.</p>
+    <p>Code under <a href="{{ config.repo_url }}/blob/main/LICENSE">Apache-2.0</a>. Built with Llama.</p>
+  </div>
+  <p>A personal research project. It uses <a href="https://github.com/anthropics/FlashProve">FlashProve 2</a> by Anthropic and a
+    <a href="https://pollen-robotics.com/microduck">Microduck</a> by Pollen Robotics. Neither company made or endorsed this site.</p>
+</footer>
+<dialog class="search" aria-label="Search the docs">
+  <div class="search-bar"><input type="search" placeholder="Try “memory” or “forged”" aria-label="Search the docs" autocomplete="off"><button class="btn small" type="button">Close</button></div>
+  <p class="search-note" role="status"></p>
+  <ul></ul>
+</dialog>
+<script src="{{ 'js/site.js'|url }}" defer></script>
+</body>
+</html>

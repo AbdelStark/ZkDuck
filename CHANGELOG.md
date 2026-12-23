@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A website from `docs/`, with a replay of the first run, and guides for running it with and without a duck.
 - 2026-12-23: the first run on a real duck: both cards read and judged rightly, twice ([evidence](evidence/2026-12-23-first-run/README.md)).
 - `make check`, CI, and tests that need neither the proof nor a VM.
 - Deployment over Wi-Fi, with one login and visible progress.
